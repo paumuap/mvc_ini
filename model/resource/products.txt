@@ -1,0 +1,6 @@
+1;Face Cream;12.50;Moisturizing cream for dry skin;1
+2;Lipstick;8.75;Red lipstick;1
+3;Vitamin C Tablets;15.99;Immune support;2
+4;Hand Sanitizer;5.50;Alcohol-based sanitizer;2
+5;Shampoo;6.80;Herbal shampoo for all hair types;1
+6;Pain Relief Gel;9.99;Topical gel for muscle pain;2
