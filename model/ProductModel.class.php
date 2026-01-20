@@ -1,6 +1,6 @@
 <?php
-require_once "model/persist/ProductFileDAO.class.php";
-require_once "model/persist/CategoryFileDAO.class.php";
+require_once "model/persist/ProductDbDAO.class.php";
+require_once "model/persist/CategoryDbDAO.class.php";
 //require_once "model/persist/ProductDbDAO.class.php"; // if using DB
 
 class ProductModel {
@@ -9,10 +9,10 @@ class ProductModel {
 
     public function __construct() {
         // File
-        $this->dataProduct = ProductFileDAO::getInstance();
+        // $this->dataProduct = ProductFileDAO::getInstance();
 
         // Database
-        // $this->dataProduct = ProductDbDAO::getInstance();
+        $this->dataProduct = ProductDbDAO::getInstance();
     }
 
     /**

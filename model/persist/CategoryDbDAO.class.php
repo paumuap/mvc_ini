@@ -51,7 +51,7 @@ SQL;
 
     public function modify($category): bool {
         if($this->connect == NULL){
-            $SESSION["error"] = "Unable to connect to database";
+            $_SESSION["error"] = "Unable to connect to database";
             return FALSE;
         };
         try{
@@ -60,9 +60,9 @@ SQL;
             SQL;
             $stmt = $this ->connect->prepare($sql);
             $stmt->bindValue(":id", $category->getID(), PDO::PARAM_INT);
-            $stmt->bindValue(":name", $category->getID(), PDO::PARAM_STR);
+            $stmt->bindValue(":name", $category->getName(), PDO::PARAM_STR);
             $stmt->execute();
-            
+            return $stmt->rowCount() > 0;
             
         }catch(PDOException $e){
             return FALSE;
@@ -70,7 +70,23 @@ SQL;
     }
 
     public function delete($id): bool {
-        /* TODO */
+        if($this->connect == NULL){
+            $_SESSION["error"] = "Unable to connect to database";
+            return FALSE;
+        };
+        try{
+            $sql = <<<SQL
+                DELETE FROM category WHERE id = :id;
+            SQL;
+
+            $stmt = $this->connect->prepare($sql);
+            $stmt->bindValue(":id", $id, PDO::PARAM_INT);
+            $stmt->execute();
+
+            return $stmt->rowCount() > 0;
+        } catch (PDOException $e) {
+            return FALSE;
+        }
     }
 
     public function listAll(): array {

@@ -72,9 +72,16 @@ class ProductController implements ControllerInterface {
 
     // display add form
     public function formAdd() {
-        $categories = $this->categoryModel->listAll();
-        $this->view->display("view/formProduct/ProductFormAdd.php", $categories);
-    }
+    $categories = $this->categoryModel->listAll();
+    $this->view->display(
+        "view/formProduct/ProductFormAdd.php",
+        array(
+            'product' => null,
+            'categories' => $categories
+        )
+    );
+}
+
 
     // insert product
     public function add() {

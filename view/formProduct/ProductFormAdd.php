@@ -5,19 +5,20 @@
 
             <label>Id *:</label>
             <input type="text" name="id" placeholder="Id"
-                   value="<?php echo isset($content) ? htmlspecialchars($content->getId()) : ''; ?>" />
+                   value="<?php echo ($content instanceof Product)? htmlspecialchars($content->getId()) : ''; ?>" />
 
             <label>Name *:</label>
-            <input type="text" name="name" placeholder="Name"
-                   value="<?php echo isset($content) ? htmlspecialchars($content->getName()) : ''; ?>" />
+            <input type="text" name="name" placeholder="Name" value="<?php echo ($content instanceof Product) ? htmlspecialchars($content->getName()) : ''; ?>" />
+ ? htmlspecialchars($content->getName()) : ''; ?>" />
 
             <label>Price *:</label>
-            <input type="text" name="price" placeholder="Price"
-                   value="<?php echo isset($content) ? htmlspecialchars($content->getPrice()) : ''; ?>" />
+            <input type="text" name="price" placeholder="Price" value="<?php echo ($content instanceof Product) ? htmlspecialchars($content->getPrice()) : ''; ?>" />
+
+ ? htmlspecialchars($content->getPrice()) : ''; ?>" />
 
             <label>Description:</label>
             <textarea name="description" placeholder="Description"><?php
-                echo isset($content) ? htmlspecialchars($content->getDescription()) : '';
+                echo ($content instanceof Product) ? htmlspecialchars($content->getDescription()) : '';
             ?></textarea>
 
             <label>Category *:</label>
@@ -27,7 +28,7 @@
                     <?php foreach ($categories as $cat): ?>
                         <option value="<?php echo $cat->getId(); ?>"
                             <?php
-                            if (isset($content) && $content->getCategory() && 
+                            if (($content instanceof Product) && $content->getCategory() &&
                                 $content->getCategory()->getId() == $cat->getId()) {
                                 echo 'selected';
                             }

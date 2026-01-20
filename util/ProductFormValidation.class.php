@@ -1,7 +1,7 @@
 <?php
-require_once "ProductMessage.class.php";
-require_once "model/Product.class.php";
-require_once "model/persist/CategoryFileDAO.class.php";
+// require_once "ProductMessage.class.php";
+// require_once "model/Product.class.php";
+// require_once "model/persist/ProductDbDAO.class.php";
 
 class ProductFormValidation {
 

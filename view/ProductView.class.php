@@ -7,7 +7,7 @@ class ProductView {
 
     public function display($template=NULL, $content=NULL) {
         include("view/menu/MainMenu.html");
-        //include("view/menu/CategoryMenu.html");
+        //include("view/menu/ProductMenu.html");
 
         // Extract variables from content array if it's an associative array
         if (is_array($content) && isset($content['product']) && isset($content['categories'])) {

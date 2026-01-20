@@ -3,7 +3,7 @@ require_once "model/ModelInterface.class.php";
 require_once "model/persist/ConnectFile.class.php";
 require_once "model/Product.class.php";
 require_once "model/Category.class.php";
-require_once "model/persist/CategoryFileDAO.class.php";
+require_once "model/persist/CategoryDbDAO.class.php";
 
 class ProductFileDAO implements ModelInterface {
 

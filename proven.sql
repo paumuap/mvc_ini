@@ -48,6 +48,7 @@ INSERT INTO `category` (`id`, `name`) VALUES
 CREATE TABLE `product` (
   `id` int(4) NOT NULL,
   `name` varchar(150) NOT NULL,
+  `price` decimal(10,2) NOT NULL,
   `description` text,
   `category` int(4) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -56,11 +57,11 @@ CREATE TABLE `product` (
 -- Volcado de datos para la tabla `product`
 --
 
-INSERT INTO `product` (`id`, `name`, `description`, `category`) VALUES
-(1, 'Anti-age', 'treatment, product, face', 1),
-(2, 'Aspirin', 'treatment, product, headache', 2),
-(3, 'Acupuncture', 'treatment, service', 2),
-(4, 'Viagra', 'others', NULL);
+INSERT INTO `product` (`id`, `name`, `price`, `description`, `category`) VALUES
+(1, 'Anti-age', 29.99, 'treatment, product, face', 1),
+(2, 'Aspirin', 9.99, 'treatment, product, headache', 2),
+(3, 'Acupuncture', 49.99, 'treatment, service', 2),
+(4, 'Viagra', 79.99, 'others', NULL);
 
 -- --------------------------------------------------------
 
